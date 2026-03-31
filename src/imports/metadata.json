@@ -1,0 +1,5 @@
+{
+  "name": "HIClue - Deep Compatibility Dating",
+  "description": "Find your perfect match through deep compatibility clues and personality matching. HIClue helps you discover real connections.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

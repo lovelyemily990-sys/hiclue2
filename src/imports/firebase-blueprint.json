@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Public user profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullname": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatar": { "type": "string" },
+        "photos": { "type": "array", "items": { "type": "string" } },
+        "location": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["male", "female", "non-binary", "other"] },
+        "interests": { "type": "array", "items": { "type": "string" } },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "ageRange": {
+              "type": "object",
+              "properties": {
+                "min": { "type": "integer" },
+                "max": { "type": "integer" }
+              }
+            },
+            "gender": { "type": "string", "enum": ["male", "female", "non-binary", "other", "all"] },
+            "location": { "type": "string" },
+            "interests": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "role": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "personalityAnswers": { "type": "object" },
+        "customQuestions": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "answer": { "type": "string" }
+            }
+          } 
+        }
+      },
+      "required": ["userId", "fullname"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "audio", "video"] },
+        "mediaUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" },
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "timestamp"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Chat room",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "lastMessage": { "type": "string" },
+        "lastMessageTimestamp": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "participants"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "User story",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullname": { "type": "string" },
+        "avatar": { "type": "string" },
+        "image": { "type": "string" },
+        "text": { "type": "string" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "image", "expiresAt"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "User like",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetId"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "User match",
+      "type": "object",
+      "properties": {
+        "user1Id": { "type": "string" },
+        "user2Id": { "type": "string" },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user1Id", "user2Id", "score"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "User quiz results",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "answers": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "answers"]
+    },
+    "Friend": {
+      "title": "Friend",
+      "description": "User friend relationship",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "friendId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "friendId"]
+    },
+    "GlobalStats": {
+      "title": "GlobalStats",
+      "description": "Global application statistics",
+      "type": "object",
+      "properties": {
+        "activeUsers": { "type": "integer" },
+        "matchesMade": { "type": "integer" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Private user data"
+    },
+    "/profiles/{userId}": {
+      "schema": "Profile",
+      "description": "Public user profiles"
+    },
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Chat rooms"
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a room"
+    },
+    "/stories/{storyId}": {
+      "schema": "Story",
+      "description": "User stories"
+    },
+    "/likes/{likeId}": {
+      "schema": "Like",
+      "description": "User likes"
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "User matches"
+    },
+    "/quiz_results/{userId}": {
+      "schema": "QuizResult",
+      "description": "User quiz results"
+    },
+    "/friends/{friendshipId}": {
+      "schema": "Friend",
+      "description": "User friend relationships"
+    },
+    "/global_stats/summary": {
+      "schema": "GlobalStats",
+      "description": "Global summary statistics"
+    }
+  }
+}
